@@ -64,7 +64,7 @@ class App(tk.Tk):
         self.viz.interval = interval
         self.viz.play(x, eta, x0)
         self.canvas.draw()   # kích hoạt frame đầu tiên
-        self.result_var.set('x* = %.6f\ncost = %.6f\n%d vòng lặp' % (x[-1], cost(x[-1]), it))
+        self.result_var.set(f'x* = {x[-1]:.6f}\ncost = {cost(x[-1]):.6f}\n{it} vòng lặp')
 
     def on_reset(self):
         self.viz.reset()
@@ -77,7 +77,7 @@ class App(tk.Tk):
             return
         try:
             self.viz.save_gif(path)
-            messagebox.showinfo('Xong', 'Đã lưu: ' + path)
+            messagebox.showinfo('Xong', f'Đã lưu: {path}')
         except Exception as e:
             messagebox.showerror('Không lưu được', str(e))
 
